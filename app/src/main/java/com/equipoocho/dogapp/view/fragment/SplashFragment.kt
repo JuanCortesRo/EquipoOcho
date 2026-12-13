@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.equipoocho.dogapp.databinding.FragmentSplashBinding
@@ -27,12 +30,28 @@ class SplashFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // TODO: diseño del splash y esperar 5 segundos antes de navegar.
-        findNavController().navigate(SplashFragmentDirections.actionSplashToLogin())
+        hideSystemBars()
+        // TODO: diseño del splash y esperar 5 segundos antes de navegar (Paso 3).
+        // findNavController().navigate(SplashFragmentDirections.actionSplashToLogin())
+
     }
 
     override fun onDestroyView() {
+        showSystemBars()
         super.onDestroyView()
         _binding = null
     }
+private fun hideSystemBars() {
+    val window = requireActivity().window
+    val controller = WindowCompat.getInsetsController(window, window.decorView)
+    controller.systemBarsBehavior =
+        WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    controller.hide(WindowInsetsCompat.Type.systemBars())
+}
+
+private fun showSystemBars() {
+    val window = requireActivity().window
+    val controller = WindowCompat.getInsetsController(window, window.decorView)
+    controller.show(WindowInsetsCompat.Type.systemBars())
+}
 }
