@@ -8,14 +8,12 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.equipoocho.dogapp.databinding.FragmentSplashBinding
 import dagger.hilt.android.AndroidEntryPoint
-
-/**
- * Splash: primera pantalla de la app. Pasa al Login con action_splash_to_login, que saca el Splash
- * del historial para que el botón atrás del Login cierre la app.
- */
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class SplashFragment : Fragment() {
 
@@ -31,9 +29,11 @@ class SplashFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         hideSystemBars()
-        // TODO: diseño del splash y esperar 5 segundos antes de navegar (Paso 3).
-        // findNavController().navigate(SplashFragmentDirections.actionSplashToLogin())
+        viewLifecycleOwner.lifecycleScope.launch {
+            delay(SPLASH_DELAY_MS)
+            findNavController().navigate(SplashFragmentDirections.actionSplashToLogin())
 
+    }
     }
 
     override fun onDestroyView() {
@@ -54,4 +54,7 @@ private fun showSystemBars() {
     val controller = WindowCompat.getInsetsController(window, window.decorView)
     controller.show(WindowInsetsCompat.Type.systemBars())
 }
+    companion object {
+        private const val SPLASH_DELAY_MS = 5000L
+    }
 }
