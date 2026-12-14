@@ -2,6 +2,9 @@ package com.equipoocho.dogapp.repository
 
 import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.utils.Constants.COLLECTION_APPOINTMENTS
+import com.equipoocho.dogapp.utils.Constants.COLLECTION_COUNTERS
+import com.equipoocho.dogapp.utils.Constants.DOCUMENT_APPOINTMENTS_COUNTER
+import com.equipoocho.dogapp.utils.Constants.FIELD_LAST_TURN
 import com.google.firebase.firestore.FirebaseFirestore
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
@@ -35,14 +38,31 @@ class AppointmentRepository @Inject constructor(
     suspend fun getAppointment(id: String): Appointment? =
         appointmentsCollection.document(id).get().await().toObject(Appointment::class.java)
 
-    /**
-     * Guarda una cita nueva con el siguiente turno. El [Appointment.id] y el [Appointment.turn] que
-     * traiga se ignoran: el ID lo genera Firestore y el turno sale del contador.
-     */
     suspend fun saveAppointment(appointment: Appointment) {
-        TODO("En una transacción: leer counters/appointments, sumar 1 a lastTurn y crear la cita con ese turno")
-    }
+        val counterRef = firestore
+            .collection(COLLECTION_COUNTERS)
+            .document(DOCUMENT_APPOINTMENTS_COUNTER)
+        val newAppointmentRef = appointmentsCollection.document()
 
+        firestore.runTransaction { transaction ->
+            val snapshot = transaction.get(counterRef)
+            val currentTurn = snapshot.getLong(FIELD_LAST_TURN)?.toInt() ?: 0
+            val nextTurn = currentTurn + 1
+
+            if (snapshot.exists()) {
+                transaction.update(counterRef, FIELD_LAST_TURN, nextTurn)
+            } else {
+                transaction.set(counterRef, mapOf(FIELD_LAST_TURN to nextTurn))
+            }
+
+            val appointmentToSave = appointment.copy(
+                id = "",
+                turn = nextTurn
+            )
+            transaction.set(newAppointmentRef, appointmentToSave)
+            nextTurn
+        }.await()
+    }
     /**
      * Reemplaza los datos de una cita existente (busca el documento por [Appointment.id]).
      * El [Appointment.turn] se conserva porque el ViewModel arma la cita con original.copy(...)
