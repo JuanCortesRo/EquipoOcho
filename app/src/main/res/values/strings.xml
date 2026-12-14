@@ -12,6 +12,7 @@
     <!-- Home -->
     <string name="home_title">Administrador\nde Citas</string>
     <string name="appointment_turn">#%1$d</string>
+    <string name="error_loading_appointments">No se pudieron cargar las citas. Revisa tu conexión.</string>
 
     <!-- Formularios de nueva cita y editar cita -->
     <string name="new_appointment_title">Nueva Cita</string>
