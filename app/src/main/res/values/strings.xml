@@ -29,6 +29,12 @@
     <string name="owner_label">Propietario: %1$s</string>
     <string name="phone_label">Teléfono: %1$s</string>
 
+    <!-- Errores de Firestore -->
+    <string name="error_loading_appointment">No se pudo cargar la cita. Revisa tu conexión.</string>
+    <string name="error_saving_appointment">No se pudo guardar la cita. Intenta de nuevo.</string>
+    <string name="error_editing_appointment">No se pudieron guardar los cambios. Intenta de nuevo.</string>
+    <string name="error_deleting_appointment">No se pudo eliminar la cita. Intenta de nuevo.</string>
+
     <!-- Accesibilidad -->
     <string name="cd_back">Volver</string>
     <string name="cd_add_appointment">Nueva cita</string>
