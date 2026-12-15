@@ -112,8 +112,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- C8: botón Login con bordes redondeados, inactivo mientras falten campos.
-             PrimaryButton pone el texto en bold al habilitarse (C9).
-             El enabled fijo en false se reemplaza por binding al ViewModel en el siguiente paso. -->
+             PrimaryButton pone el texto en bold al habilitarse (C9). -->
         <com.equipoocho.dogapp.utils.PrimaryButton
             android:id="@+id/btnLogin"
             style="@style/Widget.DogApp.Button.Primary"
