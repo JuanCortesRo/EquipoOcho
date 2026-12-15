@@ -5,7 +5,12 @@
     <string name="dog_app_title">DogApp</string>
 
     <!-- Login -->
-
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="login">Login</string>
+    <string name="register">Regístrate</string>
+    <string name="login_error">Login incorrecto</string>
+    <string name="register_error">Error en el registro</string>
 
     <!-- Home -->
     <string name="home_title">Administrador\nde Citas</string>
@@ -32,6 +37,5 @@
     <string name="cd_delete_appointment">Eliminar cita</string>
     <string name="cd_edit_appointment">Editar cita</string>
     <string name="cd_dog_image">Imagen de la mascota</string>
-    <string name="cd_fingerprint">Ingresar con huella</string>
     <string name="cd_loading">Cargando</string>
 </resources>
