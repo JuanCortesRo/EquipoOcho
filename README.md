@@ -56,7 +56,7 @@ app/src/main/java/com/equipoocho/dogapp/
 ├─ di/                # AppModule: FirebaseAuth, FirebaseFirestore y ApiService para Hilt
 ├─ model/             # Appointment (documento de Firestore), BreedListModelResponse, BreedImageModelResponse
 ├─ repository/        # AppointmentRepository (Firestore), AuthRepository (Firebase Auth), BreedRepository (API dog.ceo)
-├─ utils/             # Constants, BindingAdapters, WindowInsetsAdapters, PrimaryButton, BiometricHelper, LoadingView
+├─ utils/             # Constants, BindingAdapters, WindowInsetsAdapters, PrimaryButton, LoadingView
 ├─ view/              # MainActivity (aloja el NavHostFragment)
 │  ├─ adapter/        # AppointmentAdapter
 │  ├─ fragment/       # Splash, Login, Home, NewAppointment, AppointmentDetail, EditAppointment

@@ -15,36 +15,17 @@
         android:layout_height="match_parent"
         android:background="@color/dark_gray">
 
-        <!-- Guias (lineas invisibles en porcentaje del padre). Sirven de limite para que el layout
-             se adapte a cualquier pantalla (C2): en pantallas cortas o en horizontal los elementos se
-             encogen en vez de taparse entre si.
-             - glImageMaxBottom: la imagen del perro nunca baja del 45% de la altura.
-             - glFingerprintStart/End: la huella ocupa el 58% central del ancho (del 21% al 79%). -->
-        <androidx.constraintlayout.widget.Guideline
+            <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glImageMaxBottom"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.45" />
 
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/glFingerprintStart"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.21" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/glFingerprintEnd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.79" />
-
-        <!-- cabeza del perro arriba a la derecha.
-             - layout_constrainedHeight + bottom a glImageMaxBottom: la altura tiene tope (45%).
-             - adjustViewBounds + scaleType fitEnd: conserva la proporcion y se pega arriba a la derecha.
-             - importantForAccessibility="no": es decorativa, TalkBack no la anuncia. -->
+        <!-- cabeza del perro arriba a la derecha (C2).
+        - layout_constrainedHeight + bottom a glImageMaxBottom: la altura tiene tope (45%).
+        - adjustViewBounds + scaleType fitEnd: conserva la proporcion y se pega arriba a la derecha.
+        - importantForAccessibility="no": es decorativa, TalkBack no la anuncia. -->
         <ImageView
             android:id="@+id/imgDogHead"
             android:layout_width="0dp"
@@ -76,27 +57,6 @@
             app:layout_constraintBottom_toBottomOf="@id/imgDogHead"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
-
-        <!-- animacion Lottie de huella. Es el elemento que se toca para abrir la biometria.
-             - width y height en 0dp + dimensionRatio 1:1: ConstraintLayout toma el cuadrado mas grande
-               que cabe entre las guias y bajo el titulo; si falta espacio, se encoge sin tapar el titulo.
-             - contentDescription con cd_fingerprint (string compartido del equipo). -->
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/lottieFingerprint"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:clickable="true"
-            android:contentDescription="@string/cd_fingerprint"
-            android:focusable="true"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintEnd_toEndOf="@id/glFingerprintEnd"
-            app:layout_constraintStart_toStartOf="@id/glFingerprintStart"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle"
-            app:layout_constraintVertical_bias="0.28"
-            app:lottie_autoPlay="true"
-            app:lottie_loop="true"
-            app:lottie_rawRes="@raw/fingerprint_scan" />
 
         <!-- Indicador de carga reutilizable: visible mientras se completa la autenticación. -->
         <com.equipoocho.dogapp.utils.LoadingView

@@ -5,9 +5,7 @@
     <string name="dog_app_title">DogApp</string>
 
     <!-- Login -->
-    <string name="biometric_title">Autenticación con Biometría</string>
-    <string name="biometric_subtitle">Ingrese su huella digital</string>
-    <string name="biometric_cancel">Cancelar</string>
+
 
     <!-- Home -->
     <string name="home_title">Administrador\nde Citas</string>

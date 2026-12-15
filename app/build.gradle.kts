@@ -71,10 +71,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
 
-    // Imágenes (Glide), animación de huella (Lottie) y biometría
+    // Imágenes (Glide) y animaciones
     implementation(libs.glide)
     implementation(libs.lottie)
-    implementation(libs.androidx.biometric)
 
     // Pruebas unitarias (src/test)
     testImplementation(libs.junit)

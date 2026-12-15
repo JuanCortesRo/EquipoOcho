@@ -14,7 +14,6 @@ coroutines = "1.11.0"
 retrofit = "3.0.0"
 glide = "5.0.10"
 lottie = "6.7.1"
-biometric = "1.1.0"
 firebaseBom = "35.2.0"
 googleServices = "4.6.0"
 hilt = "2.61"
@@ -49,10 +48,9 @@ hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.r
 # Retrofit (API REST dog.ceo)
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
-# Imágenes, animación y biometría
+# Imágenes y animación
 glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
 lottie = { group = "com.airbnb.android", name = "lottie", version.ref = "lottie" }
-androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
 # Pruebas unitarias
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
