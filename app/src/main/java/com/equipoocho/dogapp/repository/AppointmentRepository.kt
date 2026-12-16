@@ -1,14 +1,17 @@
 package com.equipoocho.dogapp.repository
 
 import com.equipoocho.dogapp.model.Appointment
+import com.equipoocho.dogapp.utils.Constants
 import com.equipoocho.dogapp.utils.Constants.COLLECTION_APPOINTMENTS
 import com.equipoocho.dogapp.utils.Constants.COLLECTION_COUNTERS
 import com.equipoocho.dogapp.utils.Constants.DOCUMENT_APPOINTMENTS_COUNTER
 import com.equipoocho.dogapp.utils.Constants.FIELD_LAST_TURN
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 import javax.inject.Inject
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
 /**
@@ -29,9 +32,20 @@ class AppointmentRepository @Inject constructor(
      * cambia, así quien lo observa recibe la lista actualizada al crear, editar o eliminar.
      * En el ViewModel: repository.getAppointments().asLiveData()
      */
-    fun getAppointments(): Flow<List<Appointment>> {
-        // TODO: escuchar la colección ordenada por FIELD_TURN con addSnapshotListener dentro de callbackFlow.
-        return flowOf(emptyList())
+    fun getAppointments(): Flow<List<Appointment>> = callbackFlow {
+        val registration = appointmentsCollection
+            .orderBy(Constants.FIELD_TURN, Query.Direction.ASCENDING)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    // Cierra el Flow con el error (p. ej., PERMISSION_DENIED sin sesión);
+                    // quien lo recolecta decide cómo mostrarlo.
+                    close(error)
+                    return@addSnapshotListener
+                }
+                if (snapshot != null) trySend(snapshot.toObjects(Appointment::class.java))
+            }
+        // Deja de escuchar Firestore cuando nadie recolecta el Flow (p. ej., al salir del Home).
+        awaitClose { registration.remove() }
     }
 
     /** Una cita por el ID de su documento, o null si no existe. */

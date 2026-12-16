@@ -6,12 +6,14 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.equipoocho.dogapp.R
 import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
 import com.equipoocho.dogapp.view.fragment.EditAppointmentFragmentArgs
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -20,6 +22,9 @@ import kotlinx.coroutines.launch
  * El appointmentId llega como argumento de navegación (Safe Args) y se lee del SavedStateHandle. Los
  * campos usan two-way binding (@={}) y se precargan con la cita; al guardar solo se pide una imagen
  * nueva si cambió la raza.
+ *
+ * Si Firestore falla al cargar o guardar, [errorMessage] avisa a la vista en vez de cerrar la app;
+ * al fallar el guardado no se navega, así el usuario conserva lo que escribió.
  */
 @HiltViewModel
 class EditAppointmentViewModel @Inject constructor(
@@ -53,6 +58,10 @@ class EditAppointmentViewModel @Inject constructor(
     private val _isLoading = MutableLiveData(false)
     val isLoading: LiveData<Boolean> = _isLoading
 
+    // Mensaje (id de string) cuando Firestore falla; la vista lo muestra y llama a consumeErrorMessage().
+    private val _errorMessage = MutableLiveData<Int?>(null)
+    val errorMessage: LiveData<Int?> = _errorMessage
+
     private var originalAppointment: Appointment? = null
 
     init {
@@ -72,6 +81,11 @@ class EditAppointmentViewModel @Inject constructor(
                     phone.value = appointment.phone
                 }
                 _breeds.value = breedRepository.getBreeds()
+            } catch (e: CancellationException) {
+                // La cancelación (p. ej., al salir de la pantalla) no es un error: se deja seguir.
+                throw e
+            } catch (e: Exception) {
+                _errorMessage.value = R.string.error_loading_appointment
             } finally {
                 _isLoading.value = false
             }
@@ -112,6 +126,11 @@ class EditAppointmentViewModel @Inject constructor(
                     )
                 )
                 _navigateToHomeEvent.value = true
+            } catch (e: CancellationException) {
+                // La cancelación (p. ej., al salir de la pantalla) no es un error: se deja seguir.
+                throw e
+            } catch (e: Exception) {
+                _errorMessage.value = R.string.error_editing_appointment
             } finally {
                 _isLoading.value = false
             }
@@ -120,5 +139,9 @@ class EditAppointmentViewModel @Inject constructor(
 
     fun consumeNavigateToHomeEvent() {
         _navigateToHomeEvent.value = false
+    }
+
+    fun consumeErrorMessage() {
+        _errorMessage.value = null
     }
 }

@@ -2,6 +2,7 @@ package com.equipoocho.dogapp.viewmodel
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.lifecycle.SavedStateHandle
+import com.equipoocho.dogapp.R
 import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
@@ -9,10 +10,12 @@ import com.equipoocho.dogapp.utils.MainDispatcherRule
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
@@ -144,5 +147,54 @@ class EditAppointmentViewModelTest {
         assertEquals(original.imageUrl, expected.imageUrl)
         assertEquals(original.turn, expected.turn)
         assertEquals(true, viewModel.navigateToHomeEvent.value)
+    }
+
+    @Test
+    fun `si Firestore falla al cargar avisa el error sin cerrar la app`() = runTest {
+        // Given
+        `when`(appointmentRepository.getAppointment(appointmentId))
+            .thenThrow(IllegalStateException("UNAVAILABLE"))
+
+        // When
+        val viewModel = createViewModel()
+
+        // Then: el formulario queda vacío, sin loading, y se avisa el error.
+        assertEquals("", viewModel.petName.value)
+        assertEquals(R.string.error_loading_appointment, viewModel.errorMessage.value)
+        assertFalse(viewModel.isLoading.value == true)
+    }
+
+    @Test
+    fun `si Firestore falla al guardar avisa el error y no navega`() = runTest {
+        // Given
+        stubPreload()
+        val edited = original.copy(petName = "Cory Actualizada")
+        doThrow(IllegalStateException("PERMISSION_DENIED")).`when`(appointmentRepository).updateAppointment(edited)
+        val viewModel = createViewModel()
+        viewModel.isFormValid.observeForever { }
+        viewModel.petName.value = edited.petName
+
+        // When
+        viewModel.onEditClicked()
+
+        // Then: se queda en Editar con lo que escribió el usuario.
+        assertEquals(R.string.error_editing_appointment, viewModel.errorMessage.value)
+        assertFalse(viewModel.navigateToHomeEvent.value == true)
+        assertEquals(edited.petName, viewModel.petName.value)
+        assertFalse(viewModel.isLoading.value == true)
+    }
+
+    @Test
+    fun `consumeErrorMessage borra el aviso para no mostrarlo dos veces`() = runTest {
+        // Given
+        `when`(appointmentRepository.getAppointment(appointmentId))
+            .thenThrow(IllegalStateException("UNAVAILABLE"))
+        val viewModel = createViewModel()
+
+        // When
+        viewModel.consumeErrorMessage()
+
+        // Then
+        assertNull(viewModel.errorMessage.value)
     }
 }

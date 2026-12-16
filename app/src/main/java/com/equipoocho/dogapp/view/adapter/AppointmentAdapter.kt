@@ -39,7 +39,7 @@ class AppointmentAdapter(
         holder.setItemAppointment(getItem(position))
 
     private object DiffCallback : DiffUtil.ItemCallback<Appointment>() {
-        // Mismo ítem: misma cita (el id es único y lo asigna Room).
+        // Mismo ítem: misma cita (el id es el ID del documento en Firestore, único por cita).
         override fun areItemsTheSame(oldItem: Appointment, newItem: Appointment) =
             oldItem.id == newItem.id
 

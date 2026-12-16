@@ -5,11 +5,13 @@ import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.equipoocho.dogapp.R
 import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
  * Los campos usan two-way binding (@={}); [isFormValid] habilita el botón cuando los cuatro campos de
  * texto tienen contenido. Al guardar, pide a dog.ceo una imagen de la raza (puede ser null si la raza
  * no existe o no hay red; la cita se guarda igual) y navega al Home cuando Firestore terminó de guardar.
+ * Si Firestore falla, [errorMessage] avisa a la vista y no se navega, así el usuario conserva el formulario.
  */
 @HiltViewModel
 class NewAppointmentViewModel @Inject constructor(
@@ -46,6 +49,10 @@ class NewAppointmentViewModel @Inject constructor(
     val breeds: LiveData<List<String>> = _breeds
     private val _isLoading = MutableLiveData(false)
     val isLoading: LiveData<Boolean> = _isLoading
+
+    // Mensaje (id de string) cuando Firestore falla; la vista lo muestra y llama a consumeErrorMessage().
+    private val _errorMessage = MutableLiveData<Int?>(null)
+    val errorMessage: LiveData<Int?> = _errorMessage
 
     init {
         loadBreeds()
@@ -87,6 +94,11 @@ class NewAppointmentViewModel @Inject constructor(
                 appointmentRepository.saveAppointment(entity)
 
                 _navigateToHomeEvent.value = true
+            } catch (e: CancellationException) {
+                // La cancelación (p. ej., al salir de la pantalla) no es un error: se deja seguir.
+                throw e
+            } catch (e: Exception) {
+                _errorMessage.value = R.string.error_saving_appointment
             } finally {
                 // Se oculta pase lo que pase, también si falla la red o Firestore.
                 _isLoading.value = false
@@ -98,6 +110,10 @@ class NewAppointmentViewModel @Inject constructor(
     }
     fun consumeNavigateToHomeEvent() {
         _navigateToHomeEvent.value = false
+    }
+
+    fun consumeErrorMessage() {
+        _errorMessage.value = null
     }
     private fun loadBreeds() {
         viewModelScope.launch {
