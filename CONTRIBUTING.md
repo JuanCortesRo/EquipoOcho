@@ -10,13 +10,13 @@
 | `fix/KAN-<n>-descripcion-corta` | Corrección de un bug | Cualquiera |
 | `chore/descripcion-corta` | Configuración o documentación | Cualquiera |
 
-- Usa minúsculas, guiones y sin tildes. Ejemplo: `feature/KAN-7-login-biometria`.
+- Usa minúsculas, guiones y sin tildes. Ejemplo: `feature/KAN-7-login-registro`.
 - Si la clave de Jira está en el nombre de la rama, Jira la enlaza automáticamente (requiere la app *GitHub for Jira*).
 - Siempre se parte de `develop` actualizado:
 
 ```bash
 git checkout develop && git pull
-git checkout -b feature/KAN-7-login-biometria
+git checkout -b feature/KAN-7-login-registro
 ```
 
 - Antes de abrir el PR, trae los últimos cambios de `develop` a tu rama:
@@ -42,15 +42,15 @@ git fetch origin && git merge origin/develop   # o: git rebase origin/develop
 
 Ejemplos:
 ```
-feat(login): KAN-8 muestra BiometricPrompt al tocar la huella
+feat(login): KAN-8 inicia sesión con Firebase Authentication
 feat(new-appointment): KAN-25 deshabilita Guardar Cita si hay campos vacíos
 fix(home): KAN-15 el botón atrás cierra la app en lugar de volver al login
-chore(build): KAN-3 agrega dependencias de Room con KSP
+chore(build): KAN-3 agrega Hilt con KSP
 ```
 
 ## 3. Pull Requests
 - **Origen:** tu rama `feature/...`. **Destino:** `develop`.
-- **Título:** `KAN-<n> <tipo>(<alcance>): <resumen>`. Ejemplo: `KAN-7 feat(login): ventana de login con biometría`.
+- **Título:** `KAN-<n> <tipo>(<alcance>): <resumen>`. Ejemplo: `KAN-7 feat(login): ventana de login y registro`.
 - Llena la plantilla (`.github/pull_request_template.md`): criterios cubiertos, capturas comparadas con la HU y cómo probar.
 - **Al menos 1 aprobación** de otro integrante. Juan José revisa todos los PRs como integrador.
 - **Tipo de merge: "Create a merge commit"** (no squash), para conservar el historial individual que se evalúa.

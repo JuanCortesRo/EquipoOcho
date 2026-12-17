@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Contenido del indicador de carga reutilizable. Se infla dentro de utils.LoadingView.
+  Es un <merge>: LoadingView (un FrameLayout) es el contenedor real, así no se agrega una vista
+  extra. La capa semitransparente bloquea los toques mientras se espera a Firebase o a dog.ceo y
+  el CircularProgressIndicator queda centrado encima del contenido de la pantalla.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/loading_scrim" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:contentDescription="@string/cd_loading"
+        android:indeterminate="true"
+        app:indicatorColor="@color/pink"
+        app:indicatorSize="56dp"
+        app:trackThickness="6dp" />
+</merge>

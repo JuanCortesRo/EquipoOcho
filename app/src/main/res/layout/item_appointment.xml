@@ -2,8 +2,8 @@
 <!--
   Ítem de la lista de citas del Home (lo usa AppointmentAdapter).
   Tarjeta blanca con bordes redondeados y elevación: imagen circular de la mascota a la izquierda,
-  síntoma centrado verticalmente con la imagen y el nombre justo encima, y el turno (id autogenerado
-  por Room) arriba a la derecha.
+  síntoma centrado verticalmente con la imagen y el nombre justo encima, y el turno arriba a la
+  derecha.
 -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,7 +12,7 @@
     <data>
         <variable
             name="appointment"
-            type="com.equipoocho.dogapp.data.local.AppointmentEntity" />
+            type="com.equipoocho.dogapp.model.Appointment" />
     </data>
 
     <com.google.android.material.card.MaterialCardView
@@ -46,7 +46,7 @@
                 android:id="@+id/tvTurn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@{@string/appointment_turn(appointment.id)}"
+                android:text="@{@string/appointment_turn(appointment.turn)}"
                 android:textColor="@color/pink"
                 android:textSize="14sp"
                 android:textStyle="bold"

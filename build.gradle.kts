@@ -5,4 +5,6 @@ plugins {
     alias(libs.plugins.kotlin.android) apply false // solo fija la versión del compilador Kotlin
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.navigation.safeargs) apply false
+    alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.hilt) apply false
 }

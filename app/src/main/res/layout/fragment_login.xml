@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- HU 1.0 – Ventana Login. Sin toolbar y fondo gris oscuro (C1). -->
+<!-- Login: sin toolbar y con fondo gris oscuro. -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
+
+        <variable
+            name="viewModel"
+            type="com.equipoocho.dogapp.viewmodel.LoginViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -12,11 +16,7 @@
         android:layout_height="match_parent"
         android:background="@color/dark_gray">
 
-        <!-- Guias (lineas invisibles en porcentaje del padre). Sirven de limite para que el layout
-             se adapte a cualquier pantalla (C2): en pantallas cortas o en horizontal los elementos se
-             encogen en vez de taparse entre si.
-             - glImageMaxBottom: la imagen del perro nunca baja del 45% de la altura.
-             - glFingerprintStart/End: la huella ocupa el 58% central del ancho (del 21% al 79%). -->
+        <!-- Guía horizontal al 45% de la altura: tope inferior de la imagen del perro (C2). -->
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/glImageMaxBottom"
             android:layout_width="wrap_content"
@@ -24,21 +24,7 @@
             android:orientation="horizontal"
             app:layout_constraintGuide_percent="0.45" />
 
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/glFingerprintStart"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.21" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/glFingerprintEnd"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.79" />
-
-        <!-- KAN-23 (C2): cabeza del perro arriba a la derecha.
+        <!-- cabeza del perro arriba a la derecha (C2).
              - layout_constrainedHeight + bottom a glImageMaxBottom: la altura tiene tope (45%).
              - adjustViewBounds + scaleType fitEnd: conserva la proporcion y se pega arriba a la derecha.
              - importantForAccessibility="no": es decorativa, TalkBack no la anuncia. -->
@@ -57,7 +43,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0" />
 
-        <!-- KAN-24 (C3): titulo "DogApp" con fuente externa (res/font), blanco.
+        <!-- titulo "DogApp" con fuente externa (res/font), blanco (C3).
              - lilita_one ya es de trazo grueso: NO se usa textStyle="bold" (seria negrita doble).
              - textSize en sp: respeta el tamano de letra que el usuario configuro en el sistema.
              - Apoyado en la base de la imagen (con 10dp de margen), centrado en la pantalla. -->
@@ -74,26 +60,102 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
-        <!-- KAN-25 (C4): animacion Lottie de huella. Es el elemento que se toca para abrir la biometria.
-             - width y height en 0dp + dimensionRatio 1:1: ConstraintLayout toma el cuadrado mas grande
-               que cabe entre las guias y bajo el titulo; si falta espacio, se encoge sin tapar el titulo.
-             - contentDescription con cd_fingerprint (string compartido del equipo). -->
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/lottieFingerprint"
+        <!-- C4: Email. Hint blanco que sube con el foco y borde blanco con foco
+             (estilo Widget.DogApp.TextInputLayout.Dark). Máximo 40 caracteres. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilEmail"
+            style="@style/Widget.DogApp.TextInputLayout.Dark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="32dp"
+            android:hint="@string/hint_email"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEmail"
+                android:text="@={viewModel.email}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="emailAddress"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:maxLength="40"
+                android:textColor="@color/white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- C5 y C6: Password. numberPassword = teclado numérico y dígitos ocultos; máximo 6. -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPassword"
+            style="@style/Widget.DogApp.TextInputLayout.Dark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            android:layout_marginTop="24dp"
+            android:hint="@string/hint_password"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilEmail">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPassword"
+                android:text="@={viewModel.password}"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="password"
+                android:imeOptions="actionDone"
+                android:inputType="numberPassword"
+                android:maxLength="6"
+                android:textColor="@color/white" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- C8: botón Login con bordes redondeados, inactivo mientras falten campos.
+             PrimaryButton pone el texto en bold al habilitarse (C9). -->
+        <com.equipoocho.dogapp.utils.PrimaryButton
+            android:id="@+id/btnLogin"
+            style="@style/Widget.DogApp.Button.Primary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32dp"
+            android:layout_marginTop="40dp"
+            android:enabled="@{viewModel.isFormValid}"
+            android:text="@string/login"
+            app:backgroundTint="@color/button_login_background"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tilPassword" />
+
+        <!-- C12: texto "Regístrate" que funciona como botón, blanco, inactivo mientras falten campos.
+             Es un TextButton (no un TextView): tiene estado enabled, área táctil de 48dp
+             y TalkBack lo anuncia como botón (RA-2). -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegister"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:enabled="@{viewModel.isFormValid}"
+            android:text="@string/register"
+            android:textAllCaps="false"
+            android:textColor="@color/button_primary_content"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnLogin" />
+
+        <!-- Indicador de carga reutilizable: visible mientras se completa la autenticación.
+             Va de último para dibujarse encima de todo y bloquear toques mientras carga. -->
+        <com.equipoocho.dogapp.utils.LoadingView
+            android:id="@+id/loadingView"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:clickable="true"
-            android:contentDescription="@string/cd_fingerprint"
-            android:focusable="true"
+            app:isLoading="@{viewModel.isLoading}"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="1:1"
-            app:layout_constraintEnd_toEndOf="@id/glFingerprintEnd"
-            app:layout_constraintStart_toStartOf="@id/glFingerprintStart"
-            app:layout_constraintTop_toBottomOf="@id/tvTitle"
-            app:layout_constraintVertical_bias="0.28"
-            app:lottie_autoPlay="true"
-            app:lottie_loop="true"
-            app:lottie_rawRes="@raw/fingerprint_scan" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

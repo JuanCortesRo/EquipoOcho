@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- CONTRATO COMPARTIDO (HT-01): paleta de DogApp según las HU. -->
+<!-- Paleta de colores de DogApp. -->
 <resources>
     <color name="dark_gray">#FF263238</color>      <!-- fondo de Login, header del Home y toolbars -->
     <color name="pink">#FFF05861</color>           <!-- FAB, botones Guardar/Editar, flechas y línea -->
+    <color name="orange">#FFF57C00</color>         <!-- boton del login -->
     <color name="focus_purple">#FF6750A4</color>   <!-- borde de los campos con foco -->
-    <color name="dark_blue">#FF1F2937</color>      <!-- FAB editar (HU 4.0 C5) -->
+    <color name="dark_blue">#FF1F2937</color>      <!-- FAB editar -->
     <color name="detail_background">#FFFAF4F8</color> <!-- fondo de la pantalla de detalle -->
     <color name="hint_gray">#FF8A8A8A</color>
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
+    <color name="loading_scrim">#99000000</color>  <!-- fondo del indicador de carga -->
 </resources>

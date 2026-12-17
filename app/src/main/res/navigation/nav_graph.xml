@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  CONTRATO COMPARTIDO: grafo de navegación de las 5 pantallas de la app.
+  Grafo de navegación de las pantallas de la app.
   Los IDs de las acciones y el argumento appointmentId son fijos: los usa todo el equipo con Safe Args.
   Guía de uso de cada acción: sección "Navegación (Safe Args)" del README.
 -->
@@ -8,12 +8,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/loginFragment">
+    app:startDestination="@id/splashFragment">
 
-    <!-- Login -->
+    <!-- Splash -->
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.equipoocho.dogapp.view.fragment.SplashFragment"
+        tools:layout="@layout/fragment_splash">
+        <!-- popUpTo inclusive: el Splash sale del historial, así el botón atrás del Login sale al escritorio -->
+        <action
+            android:id="@+id/action_splash_to_login"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- Login y registro -->
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.equipoocho.dogapp.ui.login.LoginFragment"
+        android:name="com.equipoocho.dogapp.view.fragment.LoginFragment"
         tools:layout="@layout/fragment_login">
         <!-- popUpTo inclusive: el Login sale del historial, así el botón atrás del Home sale al escritorio -->
         <action
@@ -26,7 +39,7 @@
     <!-- Home: lista de citas -->
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.equipoocho.dogapp.ui.home.HomeFragment"
+        android:name="com.equipoocho.dogapp.view.fragment.HomeFragment"
         tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_home_to_newAppointment"
@@ -39,7 +52,7 @@
     <!-- Nueva cita -->
     <fragment
         android:id="@+id/newAppointmentFragment"
-        android:name="com.equipoocho.dogapp.ui.newappointment.NewAppointmentFragment"
+        android:name="com.equipoocho.dogapp.view.fragment.NewAppointmentFragment"
         tools:layout="@layout/fragment_new_appointment">
         <!-- Tras guardar vuelve al Home sin dejar el formulario en el historial -->
         <action
@@ -52,11 +65,11 @@
     <!-- Detalle de la cita -->
     <fragment
         android:id="@+id/appointmentDetailFragment"
-        android:name="com.equipoocho.dogapp.ui.detail.AppointmentDetailFragment"
+        android:name="com.equipoocho.dogapp.view.fragment.AppointmentDetailFragment"
         tools:layout="@layout/fragment_appointment_detail">
         <argument
             android:name="appointmentId"
-            app:argType="integer" />
+            app:argType="string" />
         <action
             android:id="@+id/action_detail_to_edit"
             app:destination="@id/editAppointmentFragment" />
@@ -71,11 +84,11 @@
     <!-- Editar cita (la flecha atrás usa navigateUp() para volver al Detalle) -->
     <fragment
         android:id="@+id/editAppointmentFragment"
-        android:name="com.equipoocho.dogapp.ui.edit.EditAppointmentFragment"
+        android:name="com.equipoocho.dogapp.view.fragment.EditAppointmentFragment"
         tools:layout="@layout/fragment_edit_appointment">
         <argument
             android:name="appointmentId"
-            app:argType="integer" />
+            app:argType="string" />
         <!-- Tras editar vuelve al Home sin dejar el formulario en el historial -->
         <action
             android:id="@+id/action_edit_to_home"

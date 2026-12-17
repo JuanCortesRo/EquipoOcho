@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="viewModel" type="com.equipoocho.dogapp.ui.detail.AppointmentDetailViewModel" />
+        <variable name="viewModel" type="com.equipoocho.dogapp.viewmodel.AppointmentDetailViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -30,7 +30,7 @@
             android:layout_marginTop="-110dp"
             android:layout_marginEnd="@dimen/screen_padding"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="0dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="3dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -49,7 +49,7 @@
                     android:id="@+id/tvTurn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@{@string/appointment_turn(viewModel.appointment.id)}"
+                    android:text="@{@string/appointment_turn(viewModel.appointment.turn)}"
                     android:textColor="@color/pink"
                     android:textSize="14sp"
                     android:textStyle="bold"
@@ -130,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="48dp"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="0dp"
+            app:cardCornerRadius="@dimen/card_corner_radius"
             app:cardElevation="6dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -174,5 +174,16 @@
             app:navigationBarMargin="@{true}"
             app:srcCompat="@drawable/ic_edit"
             app:tint="@color/white" />
+
+        <!-- Indicador de carga reutilizable: visible al cargar la cita y al eliminarla. -->
+        <com.equipoocho.dogapp.utils.LoadingView
+            android:id="@+id/loadingView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:isLoading="@{viewModel.isLoading}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

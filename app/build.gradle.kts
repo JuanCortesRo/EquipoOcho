@@ -1,8 +1,10 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.android.legacy.kapt) // requerido por DataBinding con Kotlin
-    alias(libs.plugins.ksp)                 // procesador de Room
+    alias(libs.plugins.ksp)                 // procesador de Hilt
     alias(libs.plugins.navigation.safeargs)
+    alias(libs.plugins.google.services)     // lee app/google-services.json
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -55,17 +57,28 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
-    // Room (SQLite)
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
+    // Firebase: Authentication y Firestore
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.kotlinx.coroutines.play.services) // await() sobre las Task de Firebase
+
+    // Inyección de dependencias
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
 
     // Retrofit (API REST dog.ceo)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
 
-    // Imágenes (Glide), animación de huella (Lottie) y biometría
+    // Imágenes (Glide) y animaciones
     implementation(libs.glide)
     implementation(libs.lottie)
-    implementation(libs.androidx.biometric)
+
+    // Pruebas unitarias (src/test)
+    testImplementation(libs.junit)
+    testImplementation(libs.mockito.core)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.arch.core.testing)
 }

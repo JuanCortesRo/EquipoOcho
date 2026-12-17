@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- CONTRATO COMPARTIDO: textos literales de las HU. No escribir textos directo en los layouts. -->
+<!-- Textos de la app. No escribir textos directo en los layouts. -->
 <resources>
     <string name="app_name">dogApp</string>
     <string name="dog_app_title">DogApp</string>
 
-    <!-- HU 1.0 Login -->
-    <string name="biometric_title">Autenticación con Biometría</string>
-    <string name="biometric_subtitle">Ingrese su huella digital</string>
-    <string name="biometric_cancel">Cancelar</string>
+    <!-- Login -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="login">Login</string>
+    <string name="register">Regístrate</string>
+    <string name="login_error">Login incorrecto</string>
+    <string name="register_error">Error en el registro</string>
 
-    <!-- HU 2.0 Home -->
+    <!-- Home -->
     <string name="home_title">Administrador\nde Citas</string>
     <string name="appointment_turn">#%1$d</string>
+    <string name="error_loading_appointments">No se pudieron cargar las citas. Revisa tu conexión.</string>
 
-    <!-- HU 3.0 / HU 5.0 Formularios -->
+    <!-- Formularios de nueva cita y editar cita -->
     <string name="new_appointment_title">Nueva Cita</string>
     <string name="edit_appointment_title">Editar Cita</string>
     <string name="hint_pet_name">Nombre de la Mascota</string>
@@ -24,9 +28,15 @@
     <string name="edit_appointment">Editar Cita</string>
     <string name="select_symptom">Selecciona un síntoma</string>
 
-    <!-- HU 4.0 Detalle -->
+    <!-- Detalle -->
     <string name="owner_label">Propietario: %1$s</string>
     <string name="phone_label">Teléfono: %1$s</string>
+
+    <!-- Errores de Firestore -->
+    <string name="error_loading_appointment">No se pudo cargar la cita. Revisa tu conexión.</string>
+    <string name="error_saving_appointment">No se pudo guardar la cita. Intenta de nuevo.</string>
+    <string name="error_editing_appointment">No se pudieron guardar los cambios. Intenta de nuevo.</string>
+    <string name="error_deleting_appointment">No se pudo eliminar la cita. Intenta de nuevo.</string>
 
     <!-- Accesibilidad -->
     <string name="cd_back">Volver</string>
@@ -34,5 +44,5 @@
     <string name="cd_delete_appointment">Eliminar cita</string>
     <string name="cd_edit_appointment">Editar cita</string>
     <string name="cd_dog_image">Imagen de la mascota</string>
-    <string name="cd_fingerprint">Ingresar con huella</string>
+    <string name="cd_loading">Cargando</string>
 </resources>

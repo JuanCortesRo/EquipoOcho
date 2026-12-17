@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- RECURSO COMPARTIDO: estilos de los formularios y del botón principal. -->
+<!-- Estilos de los formularios y del botón principal. -->
 <resources>
 
     <!--
@@ -31,8 +31,8 @@
     <!--
       Botón principal: rosado con bordes redondeados e ícono a la izquierda (app:icon).
       Deshabilitado se ve atenuado. Para que el texto pase a bold al habilitarse, se usa con
-      ui.common.PrimaryButton:
-        <com.equipoocho.dogapp.ui.common.PrimaryButton
+      utils.PrimaryButton:
+        <com.equipoocho.dogapp.utils.PrimaryButton
             style="@style/Widget.DogApp.Button.Primary"
             android:text="@string/save_appointment"
             app:icon="@drawable/ic_save" ... />
@@ -47,5 +47,22 @@
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingStart">24dp</item>
         <item name="android:paddingEnd">24dp</item>
+    </style>
+    <!--
+      Variante para fondo oscuro (Login, C4 y C5): hint blanco que sube con el foco y borde blanco
+      con foco. Hereda del estilo claro del equipo (esquinas de 4dp y overlay) y solo cambia colores.
+      No es el estilo por defecto: se aplica con style="@style/Widget.DogApp.TextInputLayout.Dark".
+    -->
+    <style name="Widget.DogApp.TextInputLayout.Dark" parent="Widget.DogApp.TextInputLayout">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.DogApp.TextInputLayout.Dark</item>
+        <item name="boxStrokeColor">@color/text_input_stroke_dark</item>
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <item name="android:textColorHint">@color/white</item>
+        <item name="hintTextColor">@color/white</item>
+    </style>
+
+    <!-- Overlay de los campos oscuros: colorPrimary blanco para que el cursor se vea sobre el gris. -->
+    <style name="ThemeOverlay.DogApp.TextInputLayout.Dark" parent="ThemeOverlay.DogApp.TextInputLayout">
+        <item name="colorPrimary">@color/white</item>
     </style>
 </resources>
