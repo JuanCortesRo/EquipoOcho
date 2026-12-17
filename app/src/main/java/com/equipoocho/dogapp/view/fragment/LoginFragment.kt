@@ -4,18 +4,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.equipoocho.dogapp.databinding.FragmentLoginBinding
-import com.equipoocho.dogapp.utils.BiometricHelper
 import com.equipoocho.dogapp.viewmodel.LoginViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
- * Login con huella. Muestra la imagen del perro, el título y la animación de huella; al tocar la
- * huella se abre el BiometricPrompt (ver [BiometricHelper]) y, si la autenticación es correcta,
- * navega al Home con action_login_to_home (que saca el Login del historial).
+ * Login y registro con correo y contraseña (HU 1.0).
+ *
+ * La vista solo avisa los clics al ViewModel y reacciona a sus eventos:
+ * - navigateToHomeEvent -> navega al Home (C10, C15); action_login_to_home saca el Login del
+ *   historial, así el botón atrás del Home sale de la app.
+ * - errorMessageEvent -> Toast "Login incorrecto" (C11) o "Error en el registro" (C14).
+ * La habilitación de los botones (C8, C9, C12, C13) se resuelve con DataBinding en el layout.
  */
 @AndroidEntryPoint
 class LoginFragment : Fragment() {
@@ -25,39 +29,47 @@ class LoginFragment : Fragment() {
 
     private val loginViewModel: LoginViewModel by viewModels()
 
-    // Se crea en onViewCreated (no al tocar la huella): BiometricPrompt debe registrarse antes de
-    // mostrarse para recibir bien el resultado, también tras una rotación de pantalla.
-    private lateinit var biometricHelper: BiometricHelper
-
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentLoginBinding.inflate(inflater, container, false)
-        binding.lifecycleOwner = viewLifecycleOwner
+        binding.lifecycleOwner = viewLifecycleOwner   // necesario para que el binding observe los LiveData
         binding.viewModel = loginViewModel
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        biometricHelper = BiometricHelper(
-            fragment = this,
-            onSuccess = {
-                loginViewModel.onAuthenticationFinished()
-                findNavController().navigate(LoginFragmentDirections.actionLoginToHome())
-            },
-            onError = { loginViewModel.onAuthenticationFinished() }
-        )
-        controladores()
+        setupListeners()
+        observerNavigateToHome()
+        observerErrorMessage()
     }
 
-    private fun controladores() {
-        binding.lottieFingerprint.setOnClickListener {
-            loginViewModel.onAuthenticationStarted()
-            biometricHelper.showPrompt()
+    private fun setupListeners() {
+        binding.btnLogin.setOnClickListener { loginViewModel.onLoginClicked() }
+        binding.btnRegister.setOnClickListener { loginViewModel.onRegisterClicked() }
+    }
+
+    private fun observerNavigateToHome() {
+        loginViewModel.navigateToHomeEvent.observe(viewLifecycleOwner) { shouldNavigate ->
+            if (shouldNavigate) {
+                // Se consume antes de navegar: al navegar se destruye esta vista.
+                loginViewModel.consumeNavigateToHomeEvent()
+                findNavController().navigate(LoginFragmentDirections.actionLoginToHome())
+            }
+        }
+    }
+
+    private fun observerErrorMessage() {
+        loginViewModel.errorMessageEvent.observe(viewLifecycleOwner) { messageRes ->
+            messageRes?.let {
+                // El ViewModel envía el id del string; aquí (con Context) se convierte en texto.
+                Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                loginViewModel.consumeErrorMessageEvent()
+            }
         }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null
+        _binding = null   // evita retener la vista cuando el Fragment sale de pantalla
     }
 }

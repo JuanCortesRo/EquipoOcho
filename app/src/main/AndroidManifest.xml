@@ -3,8 +3,6 @@
 
     <!-- Consumo de la API REST dog.ceo -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- Autenticación con huella -->
-    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
 
     <application
         android:name=".DogApp"

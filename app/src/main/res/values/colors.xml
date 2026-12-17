@@ -3,6 +3,7 @@
 <resources>
     <color name="dark_gray">#FF263238</color>      <!-- fondo de Login, header del Home y toolbars -->
     <color name="pink">#FFF05861</color>           <!-- FAB, botones Guardar/Editar, flechas y línea -->
+    <color name="orange">#FFF57C00</color>         <!-- boton del login -->
     <color name="focus_purple">#FF6750A4</color>   <!-- borde de los campos con foco -->
     <color name="dark_blue">#FF1F2937</color>      <!-- FAB editar -->
     <color name="detail_background">#FFFAF4F8</color> <!-- fondo de la pantalla de detalle -->

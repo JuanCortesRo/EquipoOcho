@@ -10,7 +10,6 @@ import com.equipoocho.dogapp.R
 import com.equipoocho.dogapp.model.Appointment
 import com.equipoocho.dogapp.repository.AppointmentRepository
 import com.equipoocho.dogapp.repository.BreedRepository
-import com.equipoocho.dogapp.view.fragment.EditAppointmentFragmentArgs
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
@@ -33,7 +32,7 @@ class EditAppointmentViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
-    private val appointmentId = EditAppointmentFragmentArgs.fromSavedStateHandle(savedStateHandle).appointmentId
+    private val appointmentId: String = checkNotNull(savedStateHandle["appointmentId"])
 
     val petName = MutableLiveData("")
     val breed = MutableLiveData("")
